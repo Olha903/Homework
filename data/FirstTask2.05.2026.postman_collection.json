@@ -1,0 +1,1468 @@
+{
+  "info": {
+    "_postman_id": "2cc5a754-6e63-463f-b247-03cb8334f5d9",
+    "name": "FirstTask 2.05.2026",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46495746",
+    "_collection_link": "https://go.postman.co/collection/46495746-2cc5a754-6e63-463f-b247-03cb8334f5d9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "NegativeTests",
+      "item": [
+        {
+          "name": "EmptyFieldPasswordValidation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responce = pm.response.json();\r",
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"test{{$timestamp}}@test.com\",\r\n  \"password\": \"{{password}}\",\r\n  \"repeatPassword\": \"{{password}}\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NoUpperCasePassword",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"12745qawr\",\r\n  \"repeatPassword\": \"12745qawr\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PasswordWithoutNumbers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"qawR\",\r\n  \"repeatPassword\": \"qawR\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PasswordWithoutLetters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"12745\",\r\n  \"repeatPassword\": \"12745\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TooLongPassword",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"12745qqqqqqqqqqqqqqqqqqqqqweR\",\r\n  \"repeatPassword\": \"12745qqqqqqqqqqqqqqqqqqqqqweR\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PasswordWithPercent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"12745qweR%\",\r\n  \"repeatPassword\": \"12745qweR%\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UserProfile",
+      "item": [
+        {
+          "name": "NameIsNumberValidation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status is 400\", function() {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has error status\", function() {\r",
+                  "    const data = pm.response.json();\r",
+                  "    pm.expect(data.status).to.equal(\"error\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"photo\": \"1554656523.jpg\",\r\n  \"name\": \"{{name}}\",\r\n  \"lastName\": \"{{lastName}}\",\r\n  \"dateBirth\": \"{{dateBirth}}\",\r\n  \"country\": \"{{country}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SignUp",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test (\"JSON schema validation\", function () {\r",
+              "    let schema = {\r",
+              "        type: \"object\",\r",
+              "        required: [\"status\", \"data\"],\r",
+              "         properties: {\r",
+              "            status: {type: \"string\"},\r",
+              "            data: {type: \"object\",\r",
+              "                required: [\"userId\", \"distanceUnits\", \"currency\"],\r",
+              "                properties: {\r",
+              "                    userId: {type: \"number\"},\r",
+              "                    distanceUnits: {type: \"string\"},\r",
+              "                    currency: {type: \"string\"}\r",
+              "                }\r",
+              "            }\r",
+              "        }\r",
+              "    };\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "});\r",
+              "let response = pm.response.json();\r",
+              "pm.collectionVariables.set(\"userId\", response.data.userId);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const email = \"test\" + Date.now() + \"@test.com\";\r",
+              "pm.collectionVariables.set(\"email\", email);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"Qwer123454570\",\r\n    \"repeatPassword\": \"Qwer123454570\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "signup"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qauto2.forstudy.space/api/auth/signup' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"test9999632548722315478862354899452336@test.com\",\r\n  \"password\": \"Qwer123454570\",\r\n  \"repeatPassword\": \"Qwer123454570\"\r\n}'"
+      },
+      "response": [
+        {
+          "name": "SignUpvalid",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Jacks\",\r\n  \"lastName\": \"Blackwell\",\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"Qwer123454570\",\r\n  \"repeatPassword\": \"Qwer123454570\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/auth/signup",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 11:44:09 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "113"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"71-cX1J1NEPjjUEDKK5L03T30g/BAY\""
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "sid=s%3A7HTwu_3I8ShA00-M7tkHOmMDRrJvUNKG.NoGKPKP5nBHzOsN8smOvbdADjEFYzxiJeNdZztk%2B1g8; Domain=.forstudy.space; Path=/; Expires=Sat, 18 Apr 2026 11:44:09 GMT"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"userId\": 174914,\n        \"photoFilename\": \"default-user.png\",\n        \"distanceUnits\": \"km\",\n        \"currency\": \"usd\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "EditProfile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let request = JSON.parse(pm.request.body.raw);\r",
+              "let response = pm.response.json().data;\r",
+              "pm.test(\"name matches\", function () {\r",
+              "    pm.expect(response.name).to.equal(request.name);\r",
+              "});\r",
+              "pm.test(\"lastName matches\", function () {\r",
+              "    pm.expect(response.lastName).to.equal(request.lastName);\r",
+              "});\r",
+              "pm.test(\"country matches\", function () {\r",
+              "     pm.expect(response.country).to.equal(request.country);\r",
+              "});\r",
+              "pm.test(\"dateBirth matches\", function () {\r",
+              "    pm.expect(response.dateBirth).to.eql(request.dateBirth);\r",
+              "    });"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"photo\": \"1554656523.jpg\",\r\n  \"name\": \"Emma\",\r\n  \"lastName\": \"Swan\",\r\n  \"dateBirth\": \"1990-02-17T00:00:00.000Z\",\r\n  \"country\": \"Poland\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "profile"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "EditProfileValid",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"photo\": \"1554656523.jpg\",\r\n  \"name\": \"Emma\",\r\n  \"lastName\": \"Swan\",\r\n  \"dateBirth\": \"1990-02-17T00:00:00.000Z\",\r\n  \"country\": \"Poland\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/users/profile",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 13:46:45 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"a5-5SHaD8P/kAvupybwENEg+7VZZ/4\""
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"userId\": 174914,\n        \"photoFilename\": \"default-user.png\",\n        \"name\": \"Emma\",\n        \"lastName\": \"Swan\",\n        \"dateBirth\": \"1990-02-17T00:00:00.000Z\",\n        \"country\": \"Poland\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"Qwer123454570\",\r\n  \"remember\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/signin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "signin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EditPassword",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"userId matches\", function() {\r",
+              "    let response = pm.response.json();\r",
+              "    let signupUserId = Number(pm.collectionVariables.get(\"userId\"));\r",
+              "    pm.expect(response.userId).to.eql(request.userId);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"oldPassword\": \"{{password}}\",\r\n  \"password\": \"{{NewPass}}\",\r\n  \"repeatPassword\": \"{{NewPass}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/password",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "password"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "EditPasswordValid",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"oldPassword\": \"{{password}}\",\r\n  \"password\": \"{{NewPass}}\",\r\n  \"repeatPassword\": \"{{NewPass}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/users/password",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "users",
+                "password"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 14:02:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"28-H8wgc2VoSgszXLNUuCc5TaK5cAc\""
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "sid=s%3A7HTwu_3I8ShA00-M7tkHOmMDRrJvUNKG.NoGKPKP5nBHzOsN8smOvbdADjEFYzxiJeNdZztk%2B1g8; Domain=.forstudy.space; Path=/; Expires=Sat, 18 Apr 2026 14:02:34 GMT"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"userId\": 174914\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "LogOut",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/auth/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "LogOutCorrect",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/auth/logout",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 14:10:31 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "15"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "remember_me=; Domain=.forstudy.space; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "sid=; Domain=.forstudy.space; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\""
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "SignIn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Response time is less than 500ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{NewPass}}\",\r\n  \"remember\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/signin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "signin"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "SignInValid",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"12745qawR\",\r\n  \"remember\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/auth/signin",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 14:14:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "30"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "29"
+            },
+            {
+              "key": "X-RateLimit-Reset",
+              "value": "1776435270"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"71-cX1J1NEPjjUEDKK5L03T30g/BAY\""
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "sid=s%3AJRXkzugX490Y4e91Xq1eJqbrDYXHqtCL.VlCA8Hm3HWcoy7NqDnmuVrNcwkBWhcYyBV4Dcf%2BFODE; Domain=.forstudy.space; Path=/; Expires=Sat, 18 Apr 2026 14:14:25 GMT"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"userId\": 174914,\n        \"photoFilename\": \"default-user.png\",\n        \"distanceUnits\": \"km\",\n        \"currency\": \"usd\"\n    }\n}"
+        },
+        {
+          "name": "SignInValid2",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"blackwella_7891722@test.com\",\r\n  \"password\": \"{{NewPass}}\",\r\n  \"remember\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/auth/signin",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Apr 2026 14:16:35 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "30"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "29"
+            },
+            {
+              "key": "X-RateLimit-Reset",
+              "value": "1776435450"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"71-cX1J1NEPjjUEDKK5L03T30g/BAY\""
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"userId\": 174914,\n        \"photoFilename\": \"default-user.png\",\n        \"distanceUnits\": \"km\",\n        \"currency\": \"usd\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "CarBrends",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cars/brands",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars",
+            "brands"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CarModels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cars/models",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars",
+            "models"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateNewCar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json(); pm.collectionVariables.set(\"carId\", response.data.id);\r",
+              "pm.test(\"Successful POST request\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"carBrandId\": 1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 122\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/cars",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cars"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CreateNewCarValid",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"carBrandId\": 1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 122\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/cars",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "cars"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 20 Apr 2026 20:32:10 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "235"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"eb-DuOammRG7OauWpxK4PwsVYSnXb4\""
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"id\": 242325,\n        \"carBrandId\": 1,\n        \"carModelId\": 1,\n        \"initialMileage\": 122,\n        \"updatedMileageAt\": \"2026-04-20T20:32:10.877Z\",\n        \"carCreatedAt\": \"2026-04-20T20:32:10.877Z\",\n        \"mileage\": 122,\n        \"brand\": \"Audi\",\n        \"model\": \"TT\",\n        \"logo\": \"audi.png\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "CreateExpenses",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let lastMileage = pm.collectionVariables.get(\"lastMileage\") || 70\r",
+              "pm.collectionVariables.set(\"currentMileage\", (lastMileage + 100);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let response = pm.response.json();\r",
+              "pm.collectionVariables.set(\"lastMileage\""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"carId\": {{carId}},\r\n  \"reportedAt\": \"2026-04-30\",\r\n  \"mileage\": {{currentMileage}},\r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "CreateExpensesCorrect",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"carId\": {{carId}},\r\n  \"reportedAt\": \"2026-04-20\",\r\n  \"mileage\": 237,\r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/expenses",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 20 Apr 2026 20:41:26 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"76-Z19NnALd3ztJNOxQsE/o38nZyaE\""
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\",\n    \"data\": {\n        \"carId\": 242325,\n        \"reportedAt\": \"2026-04-20\",\n        \"liters\": 11,\n        \"id\": 178403,\n        \"mileage\": 237,\n        \"totalCost\": 11\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "DeleteUser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "DeleteUserCorrect",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://qauto2.forstudy.space/api/users",
+              "protocol": "https",
+              "host": [
+                "qauto2",
+                "forstudy",
+                "space"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 20 Apr 2026 20:50:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "15"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "remember_me=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "sid=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\""
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"ok\"\n}"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "NewPass",
+      "value": ""
+    },
+    {
+      "key": "carId",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "currentMileage",
+      "value": ""
+    },
+    {
+      "key": "lastMileage",
+      "value": ""
+    }
+  ]
+}

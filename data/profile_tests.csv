@@ -1,0 +1,8 @@
+name,lastName,dateBirth,country
+12345,Swan,1990-02-17T00:00:00.000Z,Poland
+,Swan,1990-02-17T00:00:00.000Z,Poland
+Emma,12345,1990-02-17T00:00:00.000Z,Poland
+Emma,,1990-02-17T00:00:00.000Z,Poland
+Emma,Swan,1990-02-17T00:00:00.000Z,12345
+Emma,Swan,1990-02-17T00:00:00.000Z,
+Emma,Swan,17-03-1990,Poland
